@@ -6,6 +6,21 @@ PC에 설치된 한컴오피스 한글을 COM으로 조종합니다. Claude Code
 Read, convert and fill Hangul (HWP/HWPX/HML) documents with a single PowerShell script,
 by driving the locally installed Hancom Office Hangul through COM. Works as a Claude Code skill too.
 
+## 다른 도구와 무엇이 다른가 / How it differs
+
+한글 문서를 **파일 형식으로 직접 읽고 쓰는** 좋은 도구가 이미 있습니다.
+[kordoc](https://github.com/chrisryugj/kordoc)(읽기·표 구조·양식 채우기), [hwpxskill](https://github.com/Canine89/hwpxskill)(서식 보존 HWPX 편집),
+[hwp-mcp](https://github.com/treesoop/hwp-mcp)(한글 없이 동작) 등입니다. 문서 내용 읽기는 이 도구들이 더 낫습니다.
+
+이 스크립트는 반대로 **설치된 진짜 한글 프로그램**을 씁니다. 그래서 다음이 필요할 때 함께 쓰면 좋습니다.
+- **실제 모양 확인:** 한글이 그린 그대로 쪽마다 PNG로 뽑습니다. 다른 도구로 채운 결과가 깨졌는지, 쪽이 넘쳤는지 확인할 때 씁니다.
+- **안전한 형식 변환:** HWP ↔ HWPX ↔ HWPML 변환을 한글이 직접 하므로 손실이 가장 적습니다.
+- **COM 자동화의 함정 처리:** 아래 "해결하는 문제"를 참고하세요.
+
+Great format-level tools already exist (kordoc, hwpxskill, hwp-mcp) and are better for reading content.
+This script instead drives the **real installed Hangul**, so use it alongside them for pixel-accurate page renders
+and lossless HWP/HWPX/HWPML conversion. Windows + Hancom Office only.
+
 ## 할 수 있는 일 / Actions
 
 | `-Action` | 결과 / Output |
