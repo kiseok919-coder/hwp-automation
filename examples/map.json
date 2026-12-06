@@ -1,4 +1,7 @@
 {
+  "fields": {
+    "기업명": "Example Co."
+  },
   "text": {
     "@@COMPANY@@": "Example Co.",
     "@@DATE@@": "2026-12-06"

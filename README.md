@@ -29,11 +29,22 @@ and lossless HWP/HWPX/HWPML conversion. Windows + Hancom Office only.
 | `png` | 쪽마다 PNG (`<이름>_pages\p01.png…`) / one PNG per page |
 | `hml` | HWPML(XML) — 구조와 서식까지 고칠 때 / editable XML |
 | `hwpx`, `hwp` | 형식 변환 (입력: .hwp/.hwpx/.hml) / format conversion |
-| `fill` | 자리표시 글자 바꾸기 + 그림 넣기 → `<이름>_filled.hwp` / replace placeholders, insert images |
+| `pdf` | PDF 저장 / PDF export |
+| `fields` | 누름틀 이름·현재 값 → `<이름>_fields.json` (fill용 map 틀) / list click-here fields as a ready-to-fill map |
+| `fill` | 누름틀·자리표시 채우기 + 그림 넣기 → `<이름>_filled.hwp`, `-Compare`로 비교판까지 / fill fields, placeholders, images |
+| `compare` | `-In 원본 -With 결과` → 쪽마다 나란히 놓은 비교판 PNG / before/after sheet |
+
+**폴더 일괄 / Batch:** `-In`에 폴더를 주면 안의 .hwp/.hwpx/.hml을 한글을 한 번만 켜서 모두 처리합니다. 이미 결과가 있는 파일은 건너뜁니다.
+Pass a folder to `-In` to process every document in it in one Hangul session.
+
+**비교판 / Compare sheet:** 원본과 결과를 쪽마다 나란히 놓습니다. 맨 위 띠는 쪽수가 같으면 초록, 바뀌면 빨강입니다. 내용이 바뀐 쪽은 주황 테두리로 표시합니다.
+Green banner = same page count, red = changed; changed pages are outlined in orange. Useful after filling a form with any tool.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\hwp.ps1 -Action text -In "양식.hwp"
-powershell -NoProfile -ExecutionPolicy Bypass -File .\hwp.ps1 -Action fill -In "양식.hwp" -Map .\examples\map.json
+powershell -NoProfile -ExecutionPolicy Bypass -File .\hwp.ps1 -Action fields  -In "양식.hwp"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\hwp.ps1 -Action fill    -In "양식.hwp" -Map .\examples\map.json -Compare
+powershell -NoProfile -ExecutionPolicy Bypass -File .\hwp.ps1 -Action compare -In "원본.hwpx" -With "수정본.hwpx"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\hwp.ps1 -Action hwpx    -In "C:\docs\양식모음"
 ```
 
 ## 이 스크립트가 해결하는 문제 / Pitfalls it handles
@@ -57,10 +68,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\hwp.ps1 -Action fill -In "
 ## fill용 map.json
 
 ```json
-{ "text":   { "@@COMPANY@@": "Example Co." },
+{ "fields": { "기업명": "Example Co." },
+  "text":   { "@@DATE@@": "2026-12-06" },
   "images": { "@@FIG1@@": { "path": "C:\\path\\to\\figure1.png", "width": 120 } } }
 ```
-- `text`: 문서 전체에서 바꿉니다. / replaced everywhere.
+- `fields`: 누름틀 이름으로 채웁니다(`fields` 동작으로 이름 확인). / fill click-here fields by name.
+- `text`: 문서 전체에서 바꿉니다. 없는 글자는 `NOT FOUND`로 알려 줍니다. / replaced everywhere; missing ones are reported.
 - `images`: 처음 나온 자리표시 하나를 지우고 그 자리에 그림을 넣습니다. `width`는 mm, 높이는 원본 비율대로. / first match only, width in mm.
 - 양식에 자리표시가 없으면 `hml`로 뽑아 XML을 고친 뒤 `-Action hwp -In x.hml`로 되돌립니다.
 
@@ -71,7 +84,7 @@ Copy this folder to `%USERPROFILE%\.claude\skills\hwp\`.
 
 ## 알려진 한계 / Known limits
 
-- PDF로 저장은 안 됩니다(SaveAs PDF 실패). / PDF export is not supported.
+- 쪽 비교는 작은 그림끼리 대 보는 방식이라, 글자 하나처럼 아주 작은 변화는 못 잡을 수 있습니다. / Page-change detection uses thumbnails and may miss single-character edits.
 - 120초 넘게 응답이 없으면 멈춘 것입니다. 새로 생긴 `Hwp` 프로세스만 종료하세요. / If it hangs >120 s, kill only the new `Hwp` process.
 
 ## License
