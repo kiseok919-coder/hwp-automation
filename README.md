@@ -79,8 +79,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\hwp.ps1 -Action hwpx    -I
 
 ## Claude Code 스킬로 쓰기 / As a Claude Code skill
 
-이 폴더를 `%USERPROFILE%\.claude\skills\hwp\`에 복사하면 됩니다. `SKILL.md`가 들어 있습니다.
-Copy this folder to `%USERPROFILE%\.claude\skills\hwp\`.
+가장 쉬운 방법: 클로드 코드에서 / Easiest, in Claude Code:
+```
+/plugin marketplace add kiseok919-coder/korean-claude-skills
+/plugin install hwp@korean-claude-skills
+```
+또는 이 폴더를 `%USERPROFILE%\.claude\skills\hwp\`에 복사하면 됩니다. / Or copy this folder to `%USERPROFILE%\.claude\skills\hwp\`.
 
 ## 알려진 한계 / Known limits
 
